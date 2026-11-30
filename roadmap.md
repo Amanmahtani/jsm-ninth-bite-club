@@ -1,7 +1,9 @@
 # Roadmap
-- [ ] Build guest rewards home and restaurant discovery.
-- [ ] Build rewards wallet and member profile views.
-- [ ] Verify mobile and desktop interactions.
-- [ ] Apply 15% member savings, drink benefit, and a tenth-bill free meal.
-- [ ] Enforce confirmed separate brand journeys and complimentary drinks.
-- [ ] Apply JSM Collective name and bold nightlife style.
+- [x] Build guest rewards home and restaurant discovery.
+- [x] Build rewards wallet and member profile views.
+- [x] Verify mobile and desktop interactions.
+- [x] Apply 15% member savings, drink benefit, and a tenth-bill free meal.
+- [x] Enforce confirmed separate brand journeys and complimentary drinks.
+- [x] Apply JSM Collective name and bold nightlife style.
+
+- [ ] Connect verified bills and redemption to restaurant systems — waiting for the restaurant billing provider and access.

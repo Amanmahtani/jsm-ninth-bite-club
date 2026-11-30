@@ -84,10 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "JSM Collective | Dining, rewarded" },
-      { name: "description", content: "One membership. Five iconic restaurant brands. Dining, rewarded with JSM Collective." },
+      {
+        name: "description",
+        content:
+          "One membership. Five iconic restaurant brands. Dining, rewarded with JSM Collective.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "JSM Collective" },
-      { property: "og:description", content: "One membership. Five iconic restaurant brands. Dining, rewarded with JSM Collective." },
+      {
+        property: "og:description",
+        content:
+          "One membership. Five iconic restaurant brands. Dining, rewarded with JSM Collective.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -97,7 +105,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -127,7 +138,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <CollectiveProvider><AppShell><Outlet /></AppShell></CollectiveProvider>
+      <CollectiveProvider>
+        <AppShell>
+          <Outlet />
+        </AppShell>
+      </CollectiveProvider>
     </QueryClientProvider>
   );
 }
