@@ -1,9 +1,16 @@
+import shiroLogo from "@/assets/shiro-logo.webp.asset.json";
+import hardRockLogo from "@/assets/hard-rock-logo.webp.asset.json";
+import asiloLogo from "@/assets/asilo-logo.png.asset.json";
+import burgerLogo from "@/assets/big-bad-burger-logo.png.asset.json";
+import yoichiLogo from "@/assets/yoichi-logo.png.asset.json";
 import dining from "@/assets/dining-table.jpg";
 import burger from "@/assets/burger.jpg";
 import cocktails from "@/assets/cocktails.jpg";
 export const restaurants = [
   {
     id: "shiro",
+    logo: shiroLogo.url,
+    logoSurface: "logo-light",
     name: "Shiro",
     category: "Pan-Asian",
     type: "Fine dining",
@@ -15,6 +22,8 @@ export const restaurants = [
   },
   {
     id: "hard-rock",
+    logo: hardRockLogo.url,
+    logoSurface: "logo-dark",
     name: "Hard Rock Cafe",
     category: "American · Live music",
     type: "Casual dining",
@@ -25,6 +34,8 @@ export const restaurants = [
   },
   {
     id: "asilo",
+    logo: asiloLogo.url,
+    logoSurface: "logo-light",
     name: "Asilo",
     category: "Rooftop · Cocktails",
     type: "Fine dining",
@@ -36,6 +47,8 @@ export const restaurants = [
   },
   {
     id: "yoichi",
+    logo: yoichiLogo.url,
+    logoSurface: "logo-light",
     name: "Yoichi",
     category: "Japanese",
     type: "Japanese dining",
@@ -46,6 +59,8 @@ export const restaurants = [
   },
   {
     id: "bbb",
+    logo: burgerLogo.url,
+    logoSurface: "logo-light",
     name: "Big Bad Burger",
     category: "Burgers · Quick bites",
     type: "Quick service",

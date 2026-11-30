@@ -3,6 +3,7 @@ import { Heart, ArrowUpRight, ArrowRight, Wine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Restaurant } from "@/lib/restaurants";
+import { BrandLogo } from "./brand-logo";
 import { useMember } from "./member-context";
 export function RestaurantCard({ restaurant: r }: { restaurant: Restaurant }) {
   const { saved, toggleSaved } = useMember();
@@ -42,7 +43,10 @@ export function RestaurantCard({ restaurant: r }: { restaurant: Restaurant }) {
         </div>
         <div className="restaurant-body">
           <div className="restaurant-body-top">
-            <h3>{r.name}</h3>
+            <div className="restaurant-brand-heading">
+              <BrandLogo restaurant={r} compact />
+              <h3>{r.name}</h3>
+            </div>
             <Button
               variant="ghost"
               size="icon"
@@ -69,7 +73,10 @@ export function RestaurantCard({ restaurant: r }: { restaurant: Restaurant }) {
             width={1024}
             height={768}
           />
-          <DialogTitle className="font-display text-4xl uppercase">{r.name}</DialogTitle>
+          <div className="restaurant-brand-heading">
+            <BrandLogo restaurant={r} compact />
+            <DialogTitle className="font-display text-4xl uppercase">{r.name}</DialogTitle>
+          </div>
           <DialogDescription>{r.tagline}</DialogDescription>
           <p className="detail-description">{r.description}</p>
           <div className="detail-benefits">

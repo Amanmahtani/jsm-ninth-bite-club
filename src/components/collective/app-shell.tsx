@@ -1,3 +1,4 @@
+import jsmLogo from "@/assets/jsm-logo.png.asset.json";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { House, Utensils, Gift, UserRound, Bell, ArrowUpRight, Sparkles } from "lucide-react";
@@ -38,9 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           className="wordmark text-foreground no-underline"
           aria-label="JSM Collective home"
         >
-          <strong>
-            JSM<span className="text-primary !text-5xl !m-0 !tracking-normal">.</span>
-          </strong>
+          <img className="jsm-logo" src={jsmLogo.url} alt="JSM" width={512} height={512} />
           <span>Collective</span>
         </Link>
         <nav className="sidebar-nav" aria-label="Main navigation">
@@ -59,10 +58,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="main-shell">
         <header className="topbar">
           <div className="mobile-brand hidden wordmark">
-            <strong className="!text-3xl">
-              JSM<span className="text-primary !text-3xl !m-0 !tracking-normal">.</span>
-            </strong>
-            <span className="!text-[7px] !mt-1 !tracking-[1px]">Collective</span>
+            <img className="jsm-logo" src={jsmLogo.url} alt="JSM" width={512} height={512} />
+            <span>Collective</span>
           </div>
           <div className="topbar-label">
             <Utensils /> <span>Five brands. Endless possibilities.</span>

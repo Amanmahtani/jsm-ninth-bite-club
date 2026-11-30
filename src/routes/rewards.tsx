@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check, Gift, ArrowRight, Receipt } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { restaurants, pageHead } from "@/lib/restaurants";
+import { BrandLogo } from "@/components/collective/brand-logo";
 import { journeyFor } from "@/lib/rewards";
 import { useMember } from "@/components/collective/member-context";
 export const Route = createFileRoute("/rewards")({
@@ -43,7 +44,10 @@ function Rewards() {
           return (
             <section className="journey" key={r.id}>
               <div className="journey-head">
-                <h3>{r.name}</h3>
+                <div className="journey-brand">
+                  <BrandLogo restaurant={r} compact />
+                  <h3>{r.name}</h3>
+                </div>
                 <span>{j.ready ? "Reward unlocked" : `${Math.min(j.paid, 9)} / 9 paid bills`}</span>
               </div>
               <div className="stamps" aria-label={`${j.paid} of 9 bills at ${r.name}`}>

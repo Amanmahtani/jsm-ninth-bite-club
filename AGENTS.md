@@ -34,3 +34,5 @@ use the editor.
 - Store saved brands in Cloud with owner-only access; dining bill records are read-only to guests so rewards cannot be self-awarded.
 - Keep reward calculations in a pure module with rule tests, and mark unconfirmed policies as provisional rather than operational.
 - Use generated food imagery as illustrative photography, not claimed photographs of actual venues.
+
+- Store restaurant logo assets on the shared restaurant catalog and render them through BrandLogo so discovery and reward journeys stay consistent.

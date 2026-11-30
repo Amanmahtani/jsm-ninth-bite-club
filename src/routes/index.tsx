@@ -5,6 +5,7 @@ import { MemberTicket } from "@/components/collective/member-ticket";
 import { RestaurantCard } from "@/components/collective/restaurant-card";
 import { useMember } from "@/components/collective/member-context";
 import { restaurants, pageHead } from "@/lib/restaurants";
+import { BrandLogo } from "@/components/collective/brand-logo";
 import dining from "@/assets/dining-table.jpg";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -69,21 +70,10 @@ function Home() {
           <br />
           One collective.
         </span>
-        <span className="brand-logo hard-rock">
-          Hard Rock
-          <br />
-          <span className="text-[10px] not-italic">CAFE</span>
-        </span>
-        <span className="brand-logo shiro">SHIRO</span>
-        <span className="brand-logo yoichi">
-          YOICHI<span className="text-coral">.</span>
-        </span>
-        <span className="brand-logo bbb">
-          BIG BAD
-          <br />
-          BURGER
-        </span>
-        <span className="brand-logo asilo">ASILO</span>
+        {["hard-rock", "shiro", "yoichi", "bbb", "asilo"].map((id) => {
+          const restaurant = restaurants.find((r) => r.id === id);
+          return restaurant ? <BrandLogo key={id} restaurant={restaurant} /> : null;
+        })}
       </div>
       <section>
         <div className="section-heading">
