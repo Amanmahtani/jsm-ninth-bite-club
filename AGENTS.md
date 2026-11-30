@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use a public discovery shell with distinct home, restaurants, rewards, and profile routes; members can browse before signing in.
+- Store saved brands in Cloud with owner-only access; dining bill records are read-only to guests so rewards cannot be self-awarded.
+- Keep reward calculations in a pure module with rule tests, and mark unconfirmed policies as provisional rather than operational.
+- Use generated food imagery as illustrative photography, not claimed photographs of actual venues.

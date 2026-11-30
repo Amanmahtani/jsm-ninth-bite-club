@@ -1,0 +1,13 @@
+CREATE TABLE public.saved_restaurants (user_id uuid NOT NULL, brand_id text NOT NULL CHECK (brand_id IN ('hard-rock','shiro','yoichi','bbb','asilo')), created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(user_id,brand_id));
+GRANT SELECT, INSERT, DELETE ON public.saved_restaurants TO authenticated;
+GRANT ALL ON public.saved_restaurants TO service_role;
+ALTER TABLE public.saved_restaurants ENABLE ROW LEVEL SECURITY;
+CREATE POLICY saved_read ON public.saved_restaurants FOR SELECT TO authenticated USING (user_id = (select auth.uid()));
+CREATE POLICY saved_add ON public.saved_restaurants FOR INSERT TO authenticated WITH CHECK (user_id = (select auth.uid()));
+CREATE POLICY saved_remove ON public.saved_restaurants FOR DELETE TO authenticated USING (user_id = (select auth.uid()));
+CREATE TABLE public.dining_bills (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, brand_id text NOT NULL CHECK (brand_id IN ('hard-rock','shiro','yoichi','bbb','asilo')), bill_reference text NOT NULL UNIQUE, amount numeric(12,2) NOT NULL CHECK (amount > 0), is_reward_meal boolean NOT NULL DEFAULT false, visited_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.dining_bills TO authenticated;
+GRANT ALL ON public.dining_bills TO service_role;
+ALTER TABLE public.dining_bills ENABLE ROW LEVEL SECURITY;
+CREATE POLICY bills_read ON public.dining_bills FOR SELECT TO authenticated USING (user_id = (select auth.uid()));
+CREATE INDEX dining_bills_user_date ON public.dining_bills(user_id,visited_at DESC);
