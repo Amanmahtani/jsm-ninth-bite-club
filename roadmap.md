@@ -10,3 +10,6 @@
 
 - [x] Replace text logos with official JSM and restaurant logos, using uploaded BBB and Asilo logos; exclude CPK.
 - [x] Add the uploaded Yoichi logo to all brand displays.
+- [x] Add member QR passes and outlet-restricted employee membership scanning; verify camera, image, code, expiry, and access safeguards.
+- [ ] Enable real employee outlet assignments — waiting for outlet names and employee emails.
+- [x] Store employee names only, separately from protected outlet permissions.

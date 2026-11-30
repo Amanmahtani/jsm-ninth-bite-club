@@ -36,3 +36,6 @@ use the editor.
 - Use generated food imagery as illustrative photography, not claimed photographs of actual venues.
 
 - Store restaurant logo assets on the shared restaurant catalog and render them through BrandLogo so discovery and reward journeys stay consistent.
+- Keep employee roles separate from owner-only name profiles, with trusted outlet assignments; registration must never grant scanning access.
+- Verify short-lived member passes through authenticated server functions and a narrowly authorized database function, never through public guest lookups or client-only permissions.
+- Use a protected staff route, the existing single session subscriber and ordered query-cache teardown on sign-out to prevent stale employee access.

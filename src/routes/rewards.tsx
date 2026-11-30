@@ -5,6 +5,7 @@ import { restaurants, pageHead } from "@/lib/restaurants";
 import { BrandLogo } from "@/components/collective/brand-logo";
 import { journeyFor } from "@/lib/rewards";
 import { useMember } from "@/components/collective/member-context";
+import { MemberPassButton } from "@/components/collective/member-pass";
 export const Route = createFileRoute("/rewards")({
   head: () =>
     pageHead(
@@ -23,7 +24,9 @@ function Rewards() {
           <h1 className="page-title">Your next meal. On us.</h1>
           <p>One membership. Five separate reward journeys.</p>
         </div>
-        {!user && (
+        {user ? (
+          <MemberPassButton />
+        ) : (
           <Button onClick={openAuth}>
             Join the Collective <ArrowRight />
           </Button>

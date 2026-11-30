@@ -7,11 +7,15 @@ import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 export function AuthDialog({
   open,
   onOpenChange,
+  employee = false,
+  initialMode = "signup",
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
+  employee?: boolean;
+  initialMode?: "login" | "signup";
 }) {
-  const [mode, setMode] = useState<"login" | "signup" | "reset">("signup");
+  const [mode, setMode] = useState<"login" | "signup" | "reset">(employee ? "login" : initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -64,12 +68,16 @@ export function AuthDialog({
             ? "Join the Collective"
             : mode === "reset"
               ? "Reset your password"
-              : "Welcome back"}
+              : employee
+                ? "Employee sign in"
+                : "Welcome back"}
         </DialogTitle>
         <DialogDescription>
           {mode === "reset"
             ? "A fresh start for your account."
-            : "Five iconic brands. One delicious membership."}
+            : employee
+              ? "JSM Collective · Outlet access"
+              : "Five iconic brands. One delicious membership."}
         </DialogDescription>
         <form className="auth-form" onSubmit={submit}>
           {mode === "signup" && (
@@ -155,16 +163,18 @@ export function AuthDialog({
           </>
         )}
         <div className="flex justify-center gap-2 flex-wrap">
-          <Button
-            variant="link"
-            size="sm"
-            onClick={() => {
-              setMode(mode === "login" ? "signup" : "login");
-              setMessage("");
-            }}
-          >
-            {mode === "login" ? "New here? Join the Collective" : "Already a member? Sign in"}
-          </Button>
+          {!employee && (
+            <Button
+              variant="link"
+              size="sm"
+              onClick={() => {
+                setMode(mode === "login" ? "signup" : "login");
+                setMessage("");
+              }}
+            >
+              {mode === "login" ? "New here? Join the Collective" : "Already a member? Sign in"}
+            </Button>
+          )}
           {mode === "login" && (
             <Button
               variant="link"

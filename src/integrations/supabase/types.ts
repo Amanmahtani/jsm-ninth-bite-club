@@ -44,6 +44,60 @@ export type Database = {
         }
         Relationships: []
       }
+      member_passes: {
+        Row: {
+          expires_at: string
+          token: string
+          user_id: string
+        }
+        Insert: {
+          expires_at?: string
+          token?: string
+          user_id: string
+        }
+        Update: {
+          expires_at?: string
+          token?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      outlets: {
+        Row: {
+          active: boolean
+          brand_id: string
+          id: string
+          name: string
+        }
+        Insert: {
+          active?: boolean
+          brand_id: string
+          id?: string
+          name: string
+        }
+        Update: {
+          active?: boolean
+          brand_id?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          display_name: string | null
+          id: string
+        }
+        Insert: {
+          display_name?: string | null
+          id: string
+        }
+        Update: {
+          display_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
       saved_restaurants: {
         Row: {
           brand_id: string
@@ -62,15 +116,73 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_outlets: {
+        Row: {
+          outlet_id: string
+          user_id: string
+        }
+        Insert: {
+          outlet_id: string
+          user_id: string
+        }
+        Update: {
+          outlet_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_outlets_outlet_id_fkey"
+            columns: ["outlet_id"]
+            isOneToOne: false
+            referencedRelation: "outlets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      refresh_member_pass: {
+        Args: never
+        Returns: {
+          expires_at: string
+          token: string
+        }[]
+      }
+      verify_member_pass: {
+        Args: { _outlet_id: string; _token: string }
+        Returns: Json
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "employee"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -197,6 +309,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["employee"],
+    },
   },
 } as const

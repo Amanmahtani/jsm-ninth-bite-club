@@ -8,6 +8,20 @@
       "when": 1796036281698,
       "tag": "0000_collective_member_activity",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796037223012,
+      "tag": "0001_outlet_member_verification",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796037275600,
+      "tag": "0002_collective_profile_names",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate, useRouter } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthDialog } from "./auth-dialog";
 import type { DiningBill } from "@/lib/rewards";
@@ -21,18 +22,37 @@ export function CollectiveProvider({ children }: { children: ReactNode }) {
   const [authOpen, setAuthOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const qc = useQueryClient();
+  const router = useRouter();
+  const navigate = useNavigate();
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
-      setLoading(false);
-    });
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    let live = true;
+    let sessionDelivered = false;
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      sessionDelivered = true;
       setUser(session?.user ?? null);
       setLoading(false);
       if (session) setAuthOpen(false);
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (event === "SIGNED_OUT") {
+        void qc.cancelQueries().then(() => qc.clear());
+      }
+      // Invalidate outside the auth callback so the bearer attacher can finish.
+      queueMicrotask(() => {
+        if (!live) return;
+        void router.invalidate();
+        if (event !== "SIGNED_OUT") void qc.invalidateQueries();
+      });
     });
-    return () => data.subscription.unsubscribe();
-  }, []);
+    void supabase.auth.getUser().then(({ data }) => {
+      if (!live || sessionDelivered) return;
+      setUser(data.user);
+      setLoading(false);
+    });
+    return () => {
+      live = false;
+      data.subscription.unsubscribe();
+    };
+  }, [qc, router]);
   const query = useQuery({
     queryKey: ["member", user?.id],
     enabled: !!user,
@@ -68,8 +88,10 @@ export function CollectiveProvider({ children }: { children: ReactNode }) {
     await qc.invalidateQueries({ queryKey: ["member", user.id] });
   }
   async function signOut() {
+    await qc.cancelQueries();
+    qc.clear();
     await supabase.auth.signOut();
-    qc.removeQueries({ queryKey: ["member"] });
+    await navigate({ to: "/auth", replace: true });
   }
   return (
     <Context.Provider

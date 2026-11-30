@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { UserRound, ArrowRight, LogOut, Heart } from "lucide-react";
+import { UserRound, ArrowRight, LogOut, Heart, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMember } from "@/components/collective/member-context";
 import { pageHead } from "@/lib/restaurants";
+import { MemberPassButton } from "@/components/collective/member-pass";
 export const Route = createFileRoute("/profile")({
   head: () =>
     pageHead(
@@ -36,6 +37,10 @@ function Profile() {
             <div className="profile-row">
               <span>Email address</span>
               <strong className="font-normal break-all ml-5">{user.email}</strong>
+            </div>
+            <div className="profile-row">
+              <span>Membership pass</span>
+              <MemberPassButton />
             </div>
             <div className="profile-row">
               <span>Member since</span>
@@ -76,6 +81,16 @@ function Profile() {
             </Button>
           </div>
         )}
+      </div>
+      <div className="profile-row max-w-[680px] mt-4">
+        <span className="flex items-center gap-2">
+          <ScanLine size={16} /> Outlet team
+        </span>
+        <Button variant="link" asChild>
+          <Link to="/employee">
+            Employee login <ArrowRight />
+          </Link>
+        </Button>
       </div>
     </main>
   );
