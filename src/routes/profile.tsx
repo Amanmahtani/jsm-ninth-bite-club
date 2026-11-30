@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { UserRound, ArrowRight, LogOut, Heart, ScanLine } from "lucide-react";
+import { UserRound, ArrowRight, LogOut, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMember } from "@/components/collective/member-context";
 import { pageHead } from "@/lib/restaurants";
@@ -81,16 +81,6 @@ function Profile() {
             </Button>
           </div>
         )}
-      </div>
-      <div className="profile-row max-w-[680px] mt-4">
-        <span className="flex items-center gap-2">
-          <ScanLine size={16} /> Outlet team
-        </span>
-        <Button variant="link" asChild>
-          <Link to="/employee">
-            Employee login <ArrowRight />
-          </Link>
-        </Button>
       </div>
     </main>
   );

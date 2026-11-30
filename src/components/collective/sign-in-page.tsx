@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ScanLine, ArrowRight, LogOut, UserRound } from "lucide-react";
+import { ScanLine, ArrowRight, LogOut, UserRound, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthDialog } from "./auth-dialog";
 import { useMember } from "./member-context";
@@ -10,8 +10,8 @@ export function SignInPage({ employee = false }: { employee?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <main className="page-content employee-login">
-      <div className="eyebrow">JSM Collective {employee ? "· Outlet team" : "· Account"}</div>
-      <h1 className="page-title">{employee ? "Employee login" : "Welcome back"}</h1>
+      <div className="eyebrow">JSM Collective {employee ? "· Administration" : "· Account"}</div>
+      <h1 className="page-title">{employee ? "Admin login" : "Welcome back"}</h1>
       <div className="employee-login-actions">
         {loading ? (
           <p className="text-sm text-muted-foreground">Checking your account…</p>
@@ -31,11 +31,6 @@ export function SignInPage({ employee = false }: { employee?: boolean }) {
                     My rewards <ArrowRight />
                   </Link>
                 </Button>
-                <Button variant="outline" asChild>
-                  <Link to="/staff">
-                    <ScanLine /> Employee scanner
-                  </Link>
-                </Button>
               </>
             )}
             <Button variant="outline" onClick={signOut}>
@@ -44,8 +39,8 @@ export function SignInPage({ employee = false }: { employee?: boolean }) {
           </>
         ) : (
           <Button size="lg" onClick={() => setOpen(true)}>
-            {employee ? <ScanLine /> : <UserRound />}
-            {employee ? "Employee sign in" : "Sign in"}
+            {employee ? <ShieldCheck /> : <UserRound />}
+            {employee ? "Admin sign in" : "Sign in"}
             <ArrowRight />
           </Button>
         )}

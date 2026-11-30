@@ -69,14 +69,14 @@ export function AuthDialog({
             : mode === "reset"
               ? "Reset your password"
               : employee
-                ? "Employee sign in"
+                ? "Admin sign in"
                 : "Welcome back"}
         </DialogTitle>
         <DialogDescription>
           {mode === "reset"
             ? "A fresh start for your account."
             : employee
-              ? "JSM Collective · Outlet access"
+              ? "JSM Collective · Authorized outlet access"
               : "Five iconic brands. One delicious membership."}
         </DialogDescription>
         <form className="auth-form" onSubmit={submit}>

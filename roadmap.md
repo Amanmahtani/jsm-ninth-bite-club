@@ -13,3 +13,4 @@
 - [x] Add member QR passes and outlet-restricted employee membership scanning; verify camera, image, code, expiry, and access safeguards.
 - [ ] Enable real employee outlet assignments — waiting for outlet names and employee emails.
 - [x] Store employee names only, separately from protected outlet permissions.
+- [x] Remove employee access from guest profiles and guest sign-in, and provide an unlisted Admin login page.
