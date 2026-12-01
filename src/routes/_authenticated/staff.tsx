@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { ShieldCheck, LogOut, RefreshCw } from "lucide-react";
+import { ShieldCheck, LogOut, RefreshCw, ScanLine, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AdminDashboard } from "@/components/collective/admin-dashboard";
 import { EmployeeScanner } from "@/components/collective/employee-scanner";
 import { useMember } from "@/components/collective/member-context";
 import { getStaffAccess } from "@/lib/membership.functions";
@@ -38,8 +40,37 @@ export const Route = createFileRoute("/_authenticated/staff")({
 function StaffPage() {
   const { data, refetch, isFetching } = useSuspenseQuery(accessOptions);
   const { signOut } = useMember();
-  if (data.isEmployee && data.outlets.length)
-    return <EmployeeScanner outlets={data.outlets} employeeName={data.employeeName} />;
+  const [view, setView] = useState<"dashboard" | "scanner">("dashboard");
+  const canScan = data.isEmployee && data.outlets.length > 0;
+  if (data.isSuperAdmin && canScan) {
+    return (
+      <>
+        <div className="staff-view-toggle">
+          <Button
+            variant={view === "dashboard" ? "default" : "outline"}
+            size="sm"
+            onClick={() => setView("dashboard")}
+          >
+            <Users /> Platform users
+          </Button>
+          <Button
+            variant={view === "scanner" ? "default" : "outline"}
+            size="sm"
+            onClick={() => setView("scanner")}
+          >
+            <ScanLine /> Member scanner
+          </Button>
+        </div>
+        {view === "dashboard" ? (
+          <AdminDashboard employeeName={data.employeeName} />
+        ) : (
+          <EmployeeScanner outlets={data.outlets} employeeName={data.employeeName} />
+        )}
+      </>
+    );
+  }
+  if (data.isSuperAdmin) return <AdminDashboard employeeName={data.employeeName} />;
+  if (canScan) return <EmployeeScanner outlets={data.outlets} employeeName={data.employeeName} />;
   return (
     <main className="page-content employee-login">
       <div className="eyebrow">JSM Collective · Outlet team</div>

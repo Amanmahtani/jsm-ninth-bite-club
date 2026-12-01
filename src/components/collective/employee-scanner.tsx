@@ -181,30 +181,36 @@ export function EmployeeScanner({ outlets, employeeName }: Props) {
       )}
       <div className="scanner-layout">
         <section className="scanner-tool" aria-label="Member verification">
-          <label className="text-xs text-muted-foreground" htmlFor="outlet-select">
-            Your outlet
-          </label>
-          <Select
-            value={selected}
-            disabled={busy}
-            onValueChange={(id) => {
-              setSelected(id);
-              setResult(null);
-              setError("");
-              setCode("");
-            }}
-          >
-            <SelectTrigger id="outlet-select" className="mt-2 mb-5">
-              <SelectValue placeholder="Select outlet" />
-            </SelectTrigger>
-            <SelectContent>
-              {outlets.map((item) => (
-                <SelectItem key={item.id} value={item.id}>
-                  {item.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          {outlets.length > 1 ? (
+            <>
+              <label className="text-xs text-muted-foreground" htmlFor="outlet-select">
+                Your outlet
+              </label>
+              <Select
+                value={selected}
+                disabled={busy}
+                onValueChange={(id) => {
+                  setSelected(id);
+                  setResult(null);
+                  setError("");
+                  setCode("");
+                }}
+              >
+                <SelectTrigger id="outlet-select" className="mt-2 mb-5">
+                  <SelectValue placeholder="Select outlet" />
+                </SelectTrigger>
+                <SelectContent>
+                  {outlets.map((item) => (
+                    <SelectItem key={item.id} value={item.id}>
+                      {item.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </>
+          ) : (
+            <p className="text-xs text-muted-foreground mb-5">{outlet?.name}</p>
+          )}
           {busy ? (
             <div className="scanner-view scanner-idle">
               <RefreshCw className="animate-spin" size={40} />

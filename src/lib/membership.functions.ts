@@ -15,6 +15,23 @@ export const verificationResultSchema = z.discriminatedUnion("status", [
 ]);
 export type VerificationResult = z.infer<typeof verificationResultSchema>;
 
+export const registerPushTokenSchema = z.object({
+  token: z.string().min(1).max(4096),
+  platform: z.enum(["ios", "android"]),
+});
+
+export const registerPushToken = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(registerPushTokenSchema)
+  .handler(async ({ context, data }) => {
+    setResponseHeader("Cache-Control", "no-store");
+    const result = await context.supabase
+      .from("push_tokens")
+      .upsert({ user_id: context.userId, token: data.token, platform: data.platform });
+    if (result.error) throw new Error("Push notifications could not be enabled. Please try again.");
+    return { ok: true };
+  });
+
 export const refreshMemberPass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -29,12 +46,15 @@ export const getStaffAccess = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     setResponseHeader("Cache-Control", "no-store");
-    const role = await context.supabase.rpc("has_role", {
-      _user_id: context.userId,
-      _role: "employee",
-    });
-    if (role.error) throw new Error("Employee access could not be checked. Please try again.");
-    if (!role.data) return { isEmployee: false, outlets: [], employeeName: null };
+    const [employeeRole, superAdminRole] = await Promise.all([
+      context.supabase.rpc("has_role", { _user_id: context.userId, _role: "employee" }),
+      context.supabase.rpc("has_role", { _user_id: context.userId, _role: "super_admin" }),
+    ]);
+    if (employeeRole.error || superAdminRole.error)
+      throw new Error("Your access could not be checked. Please try again.");
+    const isSuperAdmin = superAdminRole.data === true;
+    if (!employeeRole.data)
+      return { isEmployee: false, isSuperAdmin, outlets: [], employeeName: null };
     const [outlets, profile] = await Promise.all([
       context.supabase
         .from("outlets")
@@ -51,9 +71,53 @@ export const getStaffAccess = createServerFn({ method: "POST" })
       throw new Error("Your outlet access could not load. Please try again.");
     return {
       isEmployee: true,
+      isSuperAdmin,
       outlets: outlets.data,
       employeeName: profile.data?.display_name ?? null,
     };
+  });
+
+export const platformUserSchema = z.object({
+  id: z.string(),
+  email: z.string().nullable(),
+  displayName: z.string().nullable(),
+  createdAt: z.string(),
+  lastSignInAt: z.string().nullable(),
+});
+export type PlatformUser = z.infer<typeof platformUserSchema>;
+
+export const getPlatformUsers = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    setResponseHeader("Cache-Control", "no-store");
+    const role = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "super_admin",
+    });
+    if (role.error) throw new Error("Admin access could not be checked. Please try again.");
+    if (!role.data) throw new Error("You do not have platform admin access.");
+    const result = await context.supabase.rpc("list_platform_users");
+    if (result.error) throw new Error("Platform users could not load. Please try again.");
+    return z
+      .array(
+        z.object({
+          id: z.string(),
+          email: z.string().nullable(),
+          display_name: z.string().nullable(),
+          created_at: z.string(),
+          last_sign_in_at: z.string().nullable(),
+        }),
+      )
+      .transform((rows) =>
+        rows.map((row) => ({
+          id: row.id,
+          email: row.email,
+          displayName: row.display_name,
+          createdAt: row.created_at,
+          lastSignInAt: row.last_sign_in_at,
+        })),
+      )
+      .parse(result.data);
   });
 
 export const verifyMemberPass = createServerFn({ method: "POST" })

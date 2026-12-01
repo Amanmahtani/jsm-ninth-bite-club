@@ -22,6 +22,27 @@
       "when": 1796037275600,
       "tag": "0002_collective_profile_names",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796400000000,
+      "tag": "0003_super_admin_platform_users",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796400100000,
+      "tag": "0004_push_notification_tokens",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796400200000,
+      "tag": "0005_test_employee_access",
+      "breakpoints": true
     }
   ]
 }

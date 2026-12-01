@@ -21,7 +21,7 @@ export function SignInPage({ employee = false }: { employee?: boolean }) {
             {employee ? (
               <Button asChild>
                 <Link to="/staff">
-                  <ScanLine /> Open member scanner <ArrowRight />
+                  <ScanLine /> Open admin workspace <ArrowRight />
                 </Link>
               </Button>
             ) : (

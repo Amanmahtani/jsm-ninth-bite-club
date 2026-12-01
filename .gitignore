@@ -20,6 +20,16 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Capacitor native build output (android/ and ios/ project files are committed)
+android/app/build
+android/.gradle
+android/local.properties
+ios/App/build
+ios/App/Pods
+ios/App/App.xcworkspace/xcuserdata
+ios/App/App.xcodeproj/xcuserdata
+ios/App/App.xcodeproj/project.xcworkspace/xcuserdata
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
