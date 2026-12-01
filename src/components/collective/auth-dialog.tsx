@@ -3,7 +3,6 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 export function AuthDialog({
   open,
   onOpenChange,
@@ -52,9 +51,9 @@ export function AuthDialog({
       setBusy(false);
     }
   }
-  async function social(provider: "google" | "lovable") {
+  async function signInWithGoogle() {
     setBusy(true);
-    const result = await lovable.auth.signInWithOAuth(provider, {
+    const result = await lovable.auth.signInWithOAuth("google", {
       redirect_uri: window.location.origin,
     });
     if (result.error) setMessage(result.error.message);
@@ -135,7 +134,7 @@ export function AuthDialog({
         {mode !== "reset" && (
           <>
             <div className="auth-separator">OR CONTINUE WITH</div>
-            <Button variant="google" disabled={busy} onClick={() => social("google")}>
+            <Button variant="google" disabled={busy} onClick={signInWithGoogle}>
               <svg className="google-logo" aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
@@ -155,10 +154,6 @@ export function AuthDialog({
                 />
               </svg>
               Continue with Google
-            </Button>
-            <Button variant="outline" disabled={busy} onClick={() => social("lovable")}>
-              <LovableMark />
-              Continue with Lovable
             </Button>
           </>
         )}
