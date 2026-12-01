@@ -22,6 +22,13 @@
       "when": 1796037275600,
       "tag": "0002_collective_profile_names",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796400000000,
+      "tag": "0003_super_admin_platform_users",
+      "breakpoints": true
     }
   ]
 }
