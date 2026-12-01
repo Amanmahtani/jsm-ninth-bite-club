@@ -10,23 +10,31 @@
 
 ## What Lovable manages
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+As of December 2026, Lovable is scoped to the frontend only, because of
+security concerns with Lovable's generated backend. Backend ownership
+(database, migrations, server functions, roles/auth logic) has moved to
+this repo and is edited here directly, not through Lovable. The pieces
+below are still Lovable's:
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
+- **UI and client-side code.** Components, routes' presentation, styling —
+  the frontend Lovable's editor generates and syncs.
 - **Generated files.** Do not edit a file whose header says it is automatically
   generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+- **Secrets.** Lovable manages secrets for whatever it still touches
+  (its AI gateway, its connectors). Do not put secret values in the repo.
+
+Backend work happens directly in this repo instead of being routed to
+Lovable:
+
+- **Database.** `supabase/migrations/` and `drizzle/migrations/` are edited
+  here. Write the SQL migration, commit it, and tell the user to run it
+  against their Supabase project (SQL editor or `psql`) — this repo cannot
+  apply it to the live database itself.
+- **Server functions and auth/role logic.** `src/lib/*.functions.ts`,
+  `src/integrations/supabase/`, and related middleware are edited here too.
+- **AI gateway / connectors.** Only relevant if a feature still needs
+  Lovable's native connectors; keep `LOVABLE_API_KEY` out of browser code
+  if so.
 <!-- LOVABLE:END -->
 
 ## App architecture
