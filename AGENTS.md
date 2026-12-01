@@ -40,3 +40,5 @@ use the editor.
 - Verify short-lived member passes through authenticated server functions and a narrowly authorized database function, never through public guest lookups or client-only permissions.
 - Use a protected staff route, the existing single session subscriber and ordered query-cache teardown on sign-out to prevent stale employee access.
 - Keep the dedicated /admin sign-in entry unlisted in guest UI; its Admin label does not confer additional permissions beyond existing server-verified outlet assignments.
+- Platform-wide account listing goes through the super_admin-gated list_platform_users() database function; outlet scanning still requires the employee role plus an outlet assignment, so super_admin alone never grants scanning.
+- Device push tokens live in owner-only public.push_tokens; send notifications from trusted server code only.

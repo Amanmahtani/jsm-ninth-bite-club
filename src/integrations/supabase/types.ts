@@ -98,6 +98,27 @@ export type Database = {
         }
         Relationships: []
       }
+      push_tokens: {
+        Row: {
+          created_at: string
+          platform: string
+          token: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          platform: string
+          token: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          platform?: string
+          token?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       saved_restaurants: {
         Row: {
           brand_id: string
@@ -169,6 +190,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      list_platform_users: {
+        Args: never
+        Returns: {
+          created_at: string
+          display_name: string
+          email: string
+          id: string
+          last_sign_in_at: string
+        }[]
+      }
       refresh_member_pass: {
         Args: never
         Returns: {
@@ -182,7 +213,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "employee"
+      app_role: "employee" | "super_admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -310,7 +341,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["employee"],
+      app_role: ["employee", "super_admin"],
     },
   },
 } as const
