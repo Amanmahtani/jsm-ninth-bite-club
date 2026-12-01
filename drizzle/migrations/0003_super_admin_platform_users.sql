@@ -18,5 +18,5 @@ REVOKE EXECUTE ON FUNCTION public.list_platform_users() FROM public, anon;
 GRANT EXECUTE ON FUNCTION public.list_platform_users() TO authenticated;
 
 INSERT INTO public.user_roles (user_id, role)
-SELECT id, 'super_admin' FROM auth.users WHERE email = 'aman@adv3nture.io'
+SELECT id, 'super_admin' FROM auth.users WHERE email = 'amanmahtani10@outlook.com'
 ON CONFLICT (user_id, role) DO NOTHING;
