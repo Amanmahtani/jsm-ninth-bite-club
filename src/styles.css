@@ -863,6 +863,18 @@
 .admin-page {
   max-width: 1080px;
 }
+.staff-view-toggle {
+  display: flex;
+  gap: 10px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 20px 0;
+}
+@media (min-width: 640px) {
+  .staff-view-toggle {
+    padding-top: 28px;
+  }
+}
 .admin-user-table {
   border: 1px solid var(--border);
   border-radius: 8px;
