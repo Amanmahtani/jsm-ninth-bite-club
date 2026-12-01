@@ -2,9 +2,13 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { User } from "@supabase/supabase-js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { Capacitor } from "@capacitor/core";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthDialog } from "./auth-dialog";
 import type { DiningBill } from "@/lib/rewards";
+import { registerForPushNotifications } from "@/lib/push-notifications";
+import { registerPushToken } from "@/lib/membership.functions";
 type MemberContext = {
   user: User | null;
   loading: boolean;
@@ -24,6 +28,15 @@ export function CollectiveProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
   const router = useRouter();
   const navigate = useNavigate();
+  const sendPushToken = useServerFn(registerPushToken);
+  useEffect(() => {
+    if (!user || !Capacitor.isNativePlatform()) return;
+    const platform = Capacitor.getPlatform();
+    if (platform !== "ios" && platform !== "android") return;
+    void registerForPushNotifications((token) => {
+      void sendPushToken({ data: { token, platform } });
+    });
+  }, [user, sendPushToken]);
   useEffect(() => {
     let live = true;
     let sessionDelivered = false;

@@ -15,6 +15,23 @@ export const verificationResultSchema = z.discriminatedUnion("status", [
 ]);
 export type VerificationResult = z.infer<typeof verificationResultSchema>;
 
+export const registerPushTokenSchema = z.object({
+  token: z.string().min(1).max(4096),
+  platform: z.enum(["ios", "android"]),
+});
+
+export const registerPushToken = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(registerPushTokenSchema)
+  .handler(async ({ context, data }) => {
+    setResponseHeader("Cache-Control", "no-store");
+    const result = await context.supabase
+      .from("push_tokens")
+      .upsert({ user_id: context.userId, token: data.token, platform: data.platform });
+    if (result.error) throw new Error("Push notifications could not be enabled. Please try again.");
+    return { ok: true };
+  });
+
 export const refreshMemberPass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
