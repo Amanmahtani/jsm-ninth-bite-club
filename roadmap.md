@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Add restaurant-bill payments — waiting for payment-provider approval and connection, then billing-system details.
 - [x] Build guest rewards home and restaurant discovery.
 - [x] Build rewards wallet and member profile views.
 - [x] Verify mobile and desktop interactions.
