@@ -860,6 +860,14 @@
   max-width: 520px;
   padding-bottom: 50px;
 }
+.admin-page {
+  max-width: 1080px;
+}
+.admin-user-table {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+}
 .employee-login-actions {
   display: flex;
   flex-direction: column;

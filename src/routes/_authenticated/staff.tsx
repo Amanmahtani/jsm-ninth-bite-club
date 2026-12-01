@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldCheck, LogOut, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AdminDashboard } from "@/components/collective/admin-dashboard";
 import { EmployeeScanner } from "@/components/collective/employee-scanner";
 import { useMember } from "@/components/collective/member-context";
 import { getStaffAccess } from "@/lib/membership.functions";
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/_authenticated/staff")({
 function StaffPage() {
   const { data, refetch, isFetching } = useSuspenseQuery(accessOptions);
   const { signOut } = useMember();
+  if (data.isSuperAdmin) return <AdminDashboard employeeName={data.employeeName} />;
   if (data.isEmployee && data.outlets.length)
     return <EmployeeScanner outlets={data.outlets} employeeName={data.employeeName} />;
   return (

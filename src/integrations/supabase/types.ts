@@ -169,6 +169,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      list_platform_users: {
+        Args: never
+        Returns: {
+          created_at: string
+          display_name: string | null
+          email: string | null
+          id: string
+          last_sign_in_at: string | null
+        }[]
+      }
       refresh_member_pass: {
         Args: never
         Returns: {
@@ -182,7 +192,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "employee"
+      app_role: "employee" | "super_admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -310,7 +320,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["employee"],
+      app_role: ["employee", "super_admin"],
     },
   },
 } as const
